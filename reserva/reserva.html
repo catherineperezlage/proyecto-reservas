@@ -10,12 +10,13 @@
     <link rel="icon" type="image/x-icon" href="../assets/favicon.ico" />
 
     <link href="../vendor/bootstrap-icons.css" rel="stylesheet" />
-
     <link href="../vendor/css/all.min.css" rel="stylesheet" />
-
     <link href="../vendor/bootstrap.min.css" rel="stylesheet" />
-
     <link href="../estilos.css" rel="stylesheet" />
+
+    <script src="../js/utiles.js"></script>
+    <script src="../js/datos-prueba.js"></script>
+    <script src="../js/delegacion_eventos.js"></script>
 </head>
 
 <body id="page-top" class="d-flex flex-column min-vh-100">
@@ -56,22 +57,118 @@
                 </ol>
             </nav>
 
-            <!-- Card -->
-            <div class="card mb-4 shadow-sm">
-                <div class="card-body d-flex align-items-center justify-content-center"
-                    style="min-height: 300px; border: 2px dashed #AFAFAF; background-color: #F0F5F1;">
-                    <p class="text-muted mb-0">Aquí irá el calendario.</p>
-                </div>
-            </div>
+            <!-- Calendario -->
 
-            <!-- Pagination -->
-            <nav aria-label="Page navigation">
-                <ul class="pagination justify-content-center">
-                    <li class="page-item">
-                        <a class="page-link" href="formulario.html">Siguiente</a>
-                    </li>
-                </ul>
-            </nav>
+            <div class="d-flex gap-2">
+                <div class="flex-fill">
+
+                    <select class="form-select form-select-lg text-primary fw-bold" id="selectorMes">
+                        <option value="0">Enero</option>
+                        <option value="1">Febrero</option>
+                        <option value="2">Marzo</option>
+                        <option value="3">Abril</option>
+                        <option value="4">Mayo</option>
+                        <option value="5">Junio</option>
+                        <option value="6">Julio</option>
+                        <option value="7">Agosto</option>
+                        <option value="8">Septiembre</option>
+                        <option value="9">Octubre</option>
+                        <option value="10">Noviembre</option>
+                        <option value="11">Diciembre</option>
+                    </select>
+                </div>
+                <div class="flex-fill">
+                    <select class="form-select form-select-lg text-primary fw-bold" id="selectorAnio">
+                        <option value="2026">2026</option>
+                        <option value="2027">2027</option>
+                        <option value="2028">2028</option>
+                        <option value="2029">2029</option>
+                        <option value="2030">2030</option>
+                        <option value="2031">2031</option>
+                        <option value="2032">2032</option>
+                        <option value="2033">2033</option>
+                        <option value="2034">2034</option>
+                        <option value="2035">2035</option>
+                        <option value="2036">2036</option>
+                    </select>
+                </div>
+                <div class="flex-fill">
+                    <select class="form-select form-select-lg text-primary fw-bold" id="selectorClase">
+                        <option value="1" selected>Circuito</option>
+                        <option value="2">Spinning</option>
+                        <option value="3">Pilates</option>
+                    </select>
+                </div>
+
+            </div>
+            <table class="table table-bordered text-center" style="border:1px solid black">
+                <thead>
+                    <tr>
+                        <th class="p-0 calendar-nav-cell">
+                            <button id="mesAnterior" type="button"
+                                class="btn btn-outline-primary calendar-nav-button">&lsaquo;</button>
+                        </th>
+                        <th colspan="5" id="titulo"></th>
+                        <th class="p-0 calendar-nav-cell">
+                            <button id="mesSiguiente" type="button"
+                                class="btn btn-outline-primary calendar-nav-button">&rsaquo;</button>
+                        </th>
+                    </tr>
+                    <tr>
+                        <th>L</th>
+                        <th>M</th>
+                        <th>X</th>
+                        <th>J</th>
+                        <th>V</th>
+                        <th>S</th>
+                        <th>D</th>
+                    </tr>
+                </thead>
+                <tbody id="calendario">
+                    <!-- Aquí JS insertará las filas de días -->
+                </tbody>
+            </table>
+            <div id="mensajeCalendario" class="alert alert-warning" role="status" aria-live="polite" hidden></div>
+            <ul class="calendar-legend list-unstyled d-flex flex-wrap gap-3" aria-label="Estados del calendario">
+                <li><span class="calendar-legend-swatch legend-disponible"></span>Disponible</li>
+                <li><span class="calendar-legend-swatch legend-completo"></span>Completo</li>
+                <li><span class="calendar-legend-swatch legend-actual"></span>Hoy</li>
+                <li><span class="calendar-legend-swatch legend-anterior"></span>Día anterior</li>
+                <li><span class="calendar-legend-swatch legend-secondary"></span>Fin de semana o festivo</li>
+                <li><span class="calendar-legend-swatch legend-secondary"></span>Fuera del mes</li>
+            </ul>
+            <form id="formularioReserva" class="card mt-4">
+                <div class="card-body">
+                    <h2 class="h4 card-title mb-3">Reserva</h2>
+                    <div class="row g-3">
+                        <div class="col-12 col-md-4">
+                            <label for="fechaReserva" class="form-label">Fecha</label>
+                            <input type="date" id="fechaReserva" class="form-control" readonly>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <label for="recursoReserva" class="form-label">Recurso</label>
+                            <select id="recursoReserva" class="form-select" disabled>
+                                <option value="1" selected>Circuito</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-8">
+                            <label for="franjaReserva" class="form-label">Franja</label>
+                            <select id="franjaReserva" class="form-select" required>
+                                <option value="" selected disabled>Selecciona una franja</option>
+                                <option value="07:00-07:55">07:00-07:55</option>
+                                <option value="14:00-14:55">14:00-14:55</option>
+                                <option value="18:00-18:55">18:00-18:55</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-4 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary w-100">Enviar reserva</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            <script>
+                inicializarTablaEInputs()
+            </script>
 
         </div>
     </main>
@@ -113,12 +210,11 @@
                         <i class="fa-brands fa-facebook-f fs-5"></i>
                     </a>
                 </div>
-
             </div>
         </div>
     </footer>
 
-     <!-- Bootstrap core JS -->
+    <!-- Bootstrap core JS -->
     <script src="../vendor/bootstrap.bundle.min.js"></script>
 </body>
 
